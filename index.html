@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="carbon">
+  <title>Portal Resmi BEM Fakultas Teknik UNUJA</title>
+  <link rel="icon" type="image/webp" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (clean white & disciplined blueprint tint) */
+      --background: #ffffff;
+      --surface-container-low: #f8fafc;
+      --surface-container: #f1f5f9;
+      --surface-container-high: #e2e8f0;
+
+      /* Ink (crisp black & slate) */
+      --on-surface: #0b1120;
+      --on-surface-variant: #334155;
+
+      /* Rules & blueprint lines */
+      --outline: #64748b;
+      --outline-variant: #cbd5e1;
+      --grid-line: rgba(29, 78, 216, 0.06);
+      --grid-line-major: rgba(15, 32, 67, 0.11);
+      --curve-stroke: rgba(29, 78, 216, 0.28);
+      --curve-stroke-navy: rgba(15, 32, 67, 0.22);
+
+      /* Accents (Navy & Cobalt Blue BEM FT UNUJA) */
+      --primary: #0f2043;                  /* biru dongker khas BEM FT */
+      --primary-cobalt: #1d4ed8;           /* biru kobalt tegas */
+      --on-primary: #ffffff;
+      --primary-container: #dbeafe;
+      --on-primary-container: #0f2043;
+      --secondary: #1e3a8a;
+      --tertiary: #15803d;
+      --error: #b91c1c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1d4ed8;
+      --data-2: #0f2043;
+      --data-3: #15803d;
+      --data-4: #334155;
+      --data-context: #94a3b8;
+
+      /* Semantic & focus */
+      --positive: #15803d;
+      --warning: #b45309;
+      --focus: #1d4ed8;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+      --font-script: 'Great Vibes', cursive;
+
+      /* Shape (square geometric corners) */
+      --rounded: 0px;
+      --rounded-lg: 0px;
+      --rounded-full: 2px;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgba(15, 32, 67, 0.08);
+      --shadow-2: 0 8px 24px rgba(15, 32, 67, 0.1);
+      --rule: 1px solid var(--outline-variant);
+      --rule-strong: 2px solid var(--on-surface);
+      --rule-navy: 2px solid var(--primary);
+      --rule-cobalt: 2px solid var(--primary-cobalt);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 3px solid var(--primary-cobalt);
+
+      /* Type scale (narrative form) */
+      --display-size: clamp(2.35rem, 1.4rem + 3.2vw, 3.85rem);
+      --script-size: clamp(2.15rem, 1.35rem + 2.4vw, 3.35rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 440ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      color: var(--on-surface);
+      background-color: var(--background);
+      /* Clean engineering grid paper texture */
+      background-image:
+        linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      background-position: top center;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Decorative blueprint curved dashed backdrop */
+    .blueprint-curves {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .curve-primary {
+      fill: none;
+      stroke: var(--curve-stroke);
+      stroke-width: 1.5;
+      stroke-dasharray: 8 7;
+    }
+    .curve-navy {
+      fill: none;
+      stroke: var(--curve-stroke-navy);
+      stroke-width: 1.25;
+      stroke-dasharray: 4 6;
+    }
+
+    /* Page layout container */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Top engineering masthead bar */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      box-shadow: 6px 6px 0 var(--primary);
+    }
+    .masthead-brand {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+    }
+    .masthead-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      letter-spacing: 0.01em;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--on-surface);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary-container);
+      border: 1px solid var(--on-primary);
+      display: inline-block;
+    }
+
+    /* Geometric square-cornered blueprint frame */
+    .geo-frame {
+      position: relative;
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-xl);
+    }
+    .geo-frame::before,
+    .geo-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--primary-cobalt);
+      pointer-events: none;
+    }
+    .geo-frame::before {
+      top: -6px;
+      left: -6px;
+      border-right: 0;
+      border-bottom: 0;
+    }
+    .geo-frame::after {
+      bottom: -6px;
+      right: -6px;
+      border-left: 0;
+      border-top: 0;
+    }
+
+    /* Hero two-column asymmetric blueprint */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.95fr);
+      gap: var(--space-2xl);
+      align-items: center;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .tag-cobalt {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-left: var(--indicator);
+    }
+
+    .script-accent {
+      font-family: var(--font-script);
+      font-size: var(--script-size);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--primary-cobalt);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+    .hero-title strong {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    .dev-notice-box {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      border-top: var(--rule);
+      border-right: var(--rule);
+      border-bottom: var(--rule);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .dev-notice-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+    }
+    .dev-notice-body {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Channel & Action Row */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .channel-card {
+      background: var(--background);
+      border: 1.5px solid var(--on-surface);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .channel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+    .channel-value {
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--on-surface);
+      box-shadow: 4px 4px 0 var(--primary-cobalt);
+    }
+    .btn-primary:hover {
+      background: var(--primary-cobalt);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--on-surface);
+    }
+    .btn-primary:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--on-surface);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border-color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn-icon:hover {
+      background: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary-cobalt);
+    }
+    .btn-icon.is-copied {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Prominent Swappable BEM FT Logo Area */
+    .logo-showcase {
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+    .logo-frame {
+      position: relative;
+      background: var(--surface-container-low);
+      border: 2px solid var(--on-surface);
+      min-height: 360px;
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 8px 8px 0 var(--primary);
+      overflow: hidden;
+    }
+    /* Blueprint corner marks inside Logo Frame */
+    .corner-mark {
+      position: absolute;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--primary-cobalt);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+    .corner-tl { top: 10px; left: 12px; }
+    .corner-tr { top: 10px; right: 12px; }
+    .corner-bl { bottom: 10px; left: 12px; }
+    .corner-br { bottom: 10px; right: 12px; }
+
+    .logo-orbit-svg {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .logo-stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+    .logo-img-preview {
+      max-width: 240px;
+      max-height: 240px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+    }
+    .logo-img-preview.is-visible {
+      display: block;
+    }
+    .logo-fallback-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .logo-fallback-emblem.is-hidden {
+      display: none;
+    }
+    .emblem-badge {
+      width: 176px;
+      height: 176px;
+      background: var(--background);
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: inset 0 0 0 6px var(--surface-container-low), 0 0 0 1px var(--outline-variant);
+    }
+    .logo-caption-box {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .logo-slot-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .logo-slot-hint {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .logo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 1.5px solid var(--on-surface);
+    }
+    .logo-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .logo-status-msg {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--rule-strong);
+      border-bottom: var(--rule);
+      padding: var(--space-md) 0;
+      margin-bottom: var(--space-lg);
+    }
+    .section-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title strong {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-script-note {
+      font-family: var(--font-script);
+      font-size: 1.85rem;
+      color: var(--primary-cobalt);
+      line-height: 1;
+    }
+
+    /* Interactive Roadmap & Tech Blueprint Explorer */
+    .roadmap-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .phase-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .phase-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      border-left: 4px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      font-family: inherit;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .phase-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary-cobalt);
+    }
+    .phase-btn.is-active {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+      border-left: 6px solid var(--primary-cobalt);
+      box-shadow: 5px 5px 0 var(--primary);
+    }
+    .phase-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .phase-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 2px var(--space-sm);
+      border: 1px solid currentColor;
+    }
+    .badge-progress {
+      color: var(--primary-cobalt);
+      background: var(--primary-container);
+    }
+    .badge-queued {
+      color: var(--primary);
+      background: var(--surface-container);
+    }
+    .phase-name {
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .phase-summary {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .spec-panel {
+      background: var(--background);
+      border: 2px solid var(--on-surface);
+      padding: var(--space-lg);
+      box-shadow: 6px 6px 0 var(--surface-container-high);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .spec-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .spec-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border: 1px solid var(--on-surface);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary-cobalt);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .spec-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      font-size: 0.9375rem;
+    }
+    .spec-stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+    .stack-chip {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* 4 Study Programs Grid */
+    .prodi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .prodi-card {
+      background: var(--background);
+      border: 1.5px solid var(--on-surface);
+      border-top: 4px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .prodi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 4px 4px 0 var(--primary-cobalt);
+    }
+    .prodi-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary-cobalt);
+      font-weight: 600;
+    }
+    .prodi-name {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prodi-role {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--on-surface);
+      padding-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .footer-org {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .footer-tagline {
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      color: var(--primary-cobalt);
+      line-height: 1.2;
+    }
+    .footer-meta {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .footer-dev-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--on-surface);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .roadmap-layout,
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+      .logo-frame {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+        gap: var(--space-xl);
+      }
+      .geo-frame {
+        padding: var(--space-lg);
+      }
+      .channels-grid {
+        grid-template-columns: 1fr;
+      }
+      .masthead {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Blueprint Curved Dashed Lines Backdrop -->
+  <svg class="blueprint-curves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path class="curve-primary" d="M -80,160 C 260,30 480,320 820,170 C 1090,50 1280,210 1520,120" />
+    <path class="curve-navy" d="M -60,720 C 240,590 520,840 890,690 C 1150,585 1310,760 1510,640" />
+    <circle class="curve-primary" cx="1290" cy="180" r="190" />
+    <circle class="curve-navy" cx="130" cy="790" r="150" />
+  </svg>
+
+  <main class="page-shell">
+
+    <!-- TOP ARCHITECTURAL MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-brand">
+        <span class="mono-label">PERIODE 2026–2027</span>
+        <span class="masthead-title">BADAN EKSEKUTIF MAHASISWA FAKULTAS TEKNIK — UNIVERSITAS NURUL JADID</span>
+      </div>
+      <div class="status-pill" aria-label="Status situs saat ini">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>STATUS: DALAM PENGEMBANGAN TIM DEVELOPER</span>
+      </div>
+    </header>
+
+    <!-- HERO BLUEPRINT FRAME -->
+    <section class="geo-frame" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+
+        <!-- Left Column: Editorial Headline, Script Accent, Dev Notice & Official Channels -->
+        <div>
+          <div class="hero-kicker-row">
+            <span class="tag-cobalt">SMART DIGITAL ECOSYSTEM</span>
+            <span class="mono-label">PAITON, PROBOLINGGO, JAWA TIMUR</span>
+          </div>
+
+          <span class="script-accent">Coming Soon</span>
+
+          <h1 id="hero-heading" class="hero-title">
+            Portal Resmi <strong>BEM Fakultas Teknik</strong> UNUJA
+          </h1>
+
+          <p class="hero-lede">
+            Kami sedang merancang dan membangun ekosistem digital satu pintu sebagai pusat informasi beasiswa eksternal, akselerasi karier, kolaborasi riset antar program studi, serta transparansi tata kelola organisasi.
+          </p>
+
+          <div class="dev-notice-box" role="status">
+            <div class="dev-notice-head">
+              <i data-lucide="terminal" width="16" height="16" aria-hidden="true"></i>
+              <span>Status Pengembangan Aktif oleh Tim Developer</span>
+            </div>
+            <p class="dev-notice-body">
+              Saat ini infrastruktur web sedang dalam tahap konstruksi kode, integrasi basis data, dan pengujian modul oleh <strong>Tim Pengembang Internal</strong>
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Large Prominent Swappable Logo Area -->
+        <aside class="logo-showcase" aria-label="Area Logo Resmi BEM Fakultas Teknik UNUJA">
+          <div class="logo-frame" id="logo-frame">
+
+            <!-- Curved dashed architectural orbit inside the logo box -->
+            <svg class="logo-orbit-svg" viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="curve-primary" cx="160" cy="160" r="142" />
+              <circle class="curve-navy" cx="160" cy="160" r="118" />
+              <path class="curve-primary" d="M 20,160 L 52,160 M 268,160 L 300,160 M 160,20 L 160,52 M 160,268 L 160,300" />
+            </svg>
+
+            <div class="logo-stage">
+              <!--
+                PANDUAN TIM DEVELOPER:
+                Untuk memasang file logo asli BEM FT secara permanen, tambahkan class "is-visible"
+                pada elemen <img> di bawah dan ganti atribut src="" dengan path file logo (misal: src="assets/logo-bem-ft.png"),
+                lalu tambahkan class "is-hidden" pada <div id="logo-fallback-emblem">.
+              -->
+              <img
+                id="bem-logo-img"
+                class="logo-img-preview is-visible"
+                src="img/logo-bem.webp"
+                alt="Logo Resmi BEM Fakultas Teknik Universitas Nurul Jadid"
+              >
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-org">
+        <span class="footer-tagline">Fakultas Teknik</span>
+        <p class="footer-meta">
+          <strong>BEM Fakultas Teknik — Universitas Nurul Jadid (UNUJA)</strong><br>
+          Pondok Pesantren Nurul Jadid, Paiton, Probolinggo, Jawa Timur.
+        </p>
+        <p class="footer-meta">
+          Kanal Resmi: <strong>@bemftunuja.media</strong> &bull; Situs Fakultas: <strong>ft.unuja.ac.id</strong>
+        </p>
+      </div>
+
+      <div class="footer-dev-box">
+        <span class="mono-label">TIM PENGEMBANG EKOSISTEM DIGITAL</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    var PHASES = [
+      {
+        code: `MODUL // FASE 01 (MVP)`,
+        title: `Pondasi Web, Profil Kabinet & Portal Informasi`,
+        pct: 65,
+        desc: `Fokus pada perancangan antarmuka modern yang cepat dan ramah mesin pencari sebagai pintu gerbang informasi satu pintu bagi mahasiswa Fakultas Teknik UNUJA.`,
+        items: [
+          `Landing page imersif & profil struktur kabinet (BPI, 2 Biro, 3 Departemen).`,
+          `Opportunity Hub: kurasi informasi beasiswa eksternal, magang industri, dan kompetisi.`,
+          `Autentikasi akun mahasiswa & dashboard manajemen konten internal pengurus.`
+        ],
+        stack: [`Next.js App Router`, `TypeScript`, `Tailwind CSS`, `Supabase Auth`]
+      },
+      {
+        code: `MODUL // FASE 02 (KOLABORASI)`,
+        title: `Matchmaking 4 Prodi, Event Hub & Open Treasury`,
+        pct: 30,
+        desc: `Menyatukan talenta Informatika, TI, Elektro, dan Teknologi Pertanian ke dalam satu ruang kolaborasi lomba, pendaftaran kegiatan terpadu, serta transparansi kas.`,
+        items: [
+          `Fitur pencarian tim lintas prodi (Team Matchmaking) untuk PKM, PPK Ormawa, & lomba nasional.`,
+          `Sistem registrasi kegiatan ber-QR Code, presensi digital, dan unduh e-sertifikat otomatis.`,
+          `Open Treasury triwulanan & ruang kerja surat-menyurat digital bagi pengurus.`
+        ],
+        stack: [`Next.js Server Actions`, `PostgreSQL`, `Prisma / Drizzle ORM`, `QR Generator`]
+      },
+      {
+        code: `MODUL // FASE 03 (KECERDASAN BUATAN)`,
+        title: `Integrasi AI Assistant, Reviewer & Matchmaker`,
+        pct: 15,
+        desc: `Menghadirkan kecerdasan buatan yang terhubung langsung ke panduan SOP BEM FT, kriteria beasiswa, dan basis data peluang mahasiswa.`,
+        items: [
+          `RAG Chatbot Asisten Virtual BEM FT 24/7 berbasis dokumen SOP organisasi dan jadwal.`,
+          `AI Career & Scholarship Matchmaker menggunakan vector embeddings dan cosine similarity.`,
+          `AI CV & Scholarship Essay Reviewer serta generator draf TOR dan proposal internal.`
+        ],
+        stack: [`Google Gemini API`, `Supabase pgvector`, `RAG Pipeline`, `Vercel CI/CD`]
+      }
+    ];
+
+    function selectPhase(index) {
+      var data = PHASES[index];
+      if (!data) return;
+
+      for (var i = 0; i < PHASES.length; i++) {
+        var btn = document.getElementById('tab-phase-' + (i + 1));
+        if (btn) {
+          if (i === index) {
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-selected', 'true');
+          } else {
+            btn.classList.remove('is-active');
+            btn.setAttribute('aria-selected', 'false');
+          }
+        }
+      }
+
+      var codeEl = document.getElementById('spec-code');
+      var titleEl = document.getElementById('spec-title');
+      var pctEl = document.getElementById('spec-pct');
+      var barEl = document.getElementById('spec-bar');
+      var descEl = document.getElementById('spec-desc');
+      var listEl = document.getElementById('spec-list');
+      var stackEl = document.getElementById('spec-stack');
+
+      if (codeEl) codeEl.textContent = data.code;
+      if (titleEl) titleEl.textContent = data.title;
+      if (pctEl) pctEl.textContent = `PROGRES: ` + data.pct + `%`;
+      if (barEl) barEl.style.width = data.pct + `%`;
+      if (descEl) descEl.textContent = data.desc;
+
+      if (listEl) {
+        listEl.innerHTML = '';
+        for (var j = 0; j < data.items.length; j++) {
+          var li = document.createElement('li');
+          var icon = document.createElement('i');
+          icon.setAttribute('data-lucide', 'check-square');
+          icon.setAttribute('width', '16');
+          icon.setAttribute('height', '16');
+          icon.setAttribute('aria-hidden', 'true');
+          icon.style.color = 'var(--primary-cobalt)';
+          icon.style.flexShrink = '0';
+          icon.style.marginTop = '3px';
+          var span = document.createElement('span');
+          span.textContent = data.items[j];
+          li.appendChild(icon);
+          li.appendChild(span);
+          listEl.appendChild(li);
+        }
+      }
+
+      if (stackEl) {
+        stackEl.innerHTML = '';
+        for (var k = 0; k < data.stack.length; k++) {
+          var chip = document.createElement('span');
+          chip.className = 'stack-chip';
+          chip.textContent = data.stack[k];
+          stackEl.appendChild(chip);
+        }
+      }
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    }
+
+    function copyText(elementId, buttonEl) {
+      var target = document.getElementById(elementId);
+      if (!target || !buttonEl) return;
+      var text = target.textContent.trim();
+
+      function markCopied() {
+        var label = buttonEl.querySelector('span');
+        buttonEl.classList.add('is-copied');
+        if (label) label.textContent = `Tersalin`;
+        setTimeout(function () {
+          buttonEl.classList.remove('is-copied');
+          if (label) label.textContent = `Salin`;
+        }, 1800);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+          fallbackCopy(text);
+          markCopied();
+        });
+      } else {
+        fallbackCopy(text);
+        markCopied();
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        /* ignore fallback copy error */
+      }
+      document.body.removeChild(ta);
+    }
+
+    function triggerLogoPicker() {
+      var input = document.getElementById('logo-file-input');
+      if (input) input.click();
+    }
+
+    function previewLocalLogo(input) {
+      if (!input || !input.files || !input.files[0]) return;
+      var file = input.files[0];
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var img = document.getElementById('bem-logo-img');
+        var fallback = document.getElementById('logo-fallback-emblem');
+        var status = document.getElementById('logo-status-msg');
+        var resetBtn = document.getElementById('btn-reset-logo');
+
+        if (img && ev.target && ev.target.result) {
+          img.src = ev.target.result;
+          img.classList.add('is-visible');
+        }
+        if (fallback) fallback.classList.add('is-hidden');
+        if (status) status.textContent = `Pratinjau: ` + file.name;
+        if (resetBtn) resetBtn.style.display = 'inline-flex';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogoPreview() {
+      var img = document.getElementById('bem-logo-img');
+      var fallback = document.getElementById('logo-fallback-emblem');
+      var status = document.getElementById('logo-status-msg');
+      var resetBtn = document.getElementById('btn-reset-logo');
+      var input = document.getElementById('logo-file-input');
+
+      if (img) {
+        img.src = '';
+        img.classList.remove('is-visible');
+      }
+      if (fallback) fallback.classList.remove('is-hidden');
+      if (status) status.textContent = `Mode: Emblem Placeholder`;
+      if (resetBtn) resetBtn.style.display = 'none';
+      if (input) input.value = '';
+    }
+
+    (function initPage() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries, obs) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              obs.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.1 });
+
+        for (var j = 0; j < reveals.length; j++) {
+          observer.observe(reveals[j]);
+        }
+      } else {
+        for (var k = 0; k < reveals.length; k++) {
+          reveals[k].classList.add('is-visible');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
